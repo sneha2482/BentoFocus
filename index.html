@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BentoFocus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">BentoFocus</div>
+        <div id="clock-greeting" class="subtitle">Loading...</div>
+      </div>
+      <div class="topbar-actions">
+        <div class="pill" id="streak-badge">🔥 <span id="streak-count">0</span> Day Streak</div>
+        <button id="theme-toggle" class="btn btn-ghost" type="button">Switch Theme</button>
+        <div id="user-badge" class="pill user-pill hidden">
+          <span id="user-email-display"></span>
+          <button id="logout-btn" class="link-btn" type="button">Logout</button>
+        </div>
+        <button id="open-auth-btn" class="btn btn-primary" type="button">Sign In</button>
+      </div>
+    </header>
+
+    <main class="bento-grid">
+      <!-- 1. Pomodoro Timer Card -->
+      <section class="card timer-card">
+        <div class="card-header">
+          <h2>Pomodoro Timer</h2>
+          <span id="session-label" class="badge">WORK SESSION</span>
+        </div>
+
+        <div class="mode-tabs">
+          <button class="mode-btn active" data-mode="work" data-minutes="25" type="button">Work (25m)</button>
+          <button class="mode-btn" data-mode="short" data-minutes="5" type="button">Short Break (5m)</button>
+          <button class="mode-btn" data-mode="long" data-minutes="15" type="button">Long Break (15m)</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="progress-ring" width="190" height="190" viewBox="0 0 190 190">
+            <circle class="ring-bg" cx="95" cy="95" r="82" stroke-width="12" fill="none" />
+            <circle id="ring-progress" class="ring-fill" cx="95" cy="95" r="82" stroke-width="12" fill="none" />
+          </svg>
+          <div class="timer-readout">
+            <div id="time-display" class="time-text">25:00</div>
+            <div id="active-task-label" class="active-task-hint">No active task selected</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="start-btn" class="btn btn-primary" type="button">Start</button>
+          <button id="pause-btn" class="btn btn-secondary" type="button">Pause</button>
+          <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+      </section>
+
+      <!-- 2. Focus Tasks Card -->
+      <section class="card tasks-card">
+        <div class="card-header">
+          <h2>Focus Tasks</h2>
+          <span id="task-counter" class="muted">0/0 done</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input
+            id="task-input"
+            type="text"
+            placeholder="+ Add a focus task..."
+            autocomplete="off"
+            required
+          />
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+
+      <!-- 3. Ambient Sound Mixer Card -->
+      <section class="card sounds-card">
+        <div class="card-header">
+          <h2>Ambient Sound Mixer</h2>
+          <span class="muted">Volume</span>
+        </div>
+        <div id="sound-list" class="sound-list"></div>
+      </section>
+
+      <!-- 4. Daily Stats Card -->
+      <section class="card stats-card">
+        <div class="card-header">
+          <h2>Daily Stats</h2>
+          <span class="muted">Today</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="stat-sessions" class="stat-value">0</div>
+            <div class="stat-label">Sessions</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-minutes" class="stat-value">0</div>
+            <div class="stat-label">Focus Mins</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-completed-tasks" class="stat-value">0</div>
+            <div class="stat-label">Tasks Done</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Daily Quote Card -->
+      <section class="card quote-card">
+        <div class="card-header">
+          <h2>Daily Note</h2>
+        </div>
+        <blockquote id="quote-text" class="quote-text">
+          “Focus on being productive instead of busy.”
+        </blockquote>
+        <div id="quote-author" class="muted">— Tim Ferriss</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Email Login / Sign Up Modal -->
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-tabs">
+        <button id="tab-login" class="mode-btn active" type="button">Sign In</button>
+        <button id="tab-signup" class="mode-btn" type="button">Create Account</button>
+      </div>
+
+      <h2 id="auth-title">Welcome back to BentoFocus</h2>
+      <p id="auth-subtitle" class="muted">Sign in with your email to load your focus dashboard.</p>
+
+      <form id="auth-form" class="auth-form">
+        <div id="name-field-group" class="field-group hidden">
+          <label for="auth-name">Display Name</label>
+          <input id="auth-name" type="text" placeholder="Alex" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label for="auth-email">Email Address</label>
+          <input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="field-group">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" placeholder="Min. 6 characters" minlength="6" required />
+        </div>
+
+        <p id="auth-error" class="error-text hidden"></p>
+
+        <button id="auth-submit-btn" class="btn btn-primary full-width" type="submit">Sign In</button>
+        <button id="guest-btn" class="btn btn-ghost full-width" type="button">Continue as Guest</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
